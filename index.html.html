@@ -1,0 +1,2513 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocolo de Prototipado — Taller de Muralismo Comunitario</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. SISTEMA VISUAL — OBRA GRIS BRUTALISTA
+       ========================================================================== */
+    :root {
+      --bg-concrete-dark: #1A1C1E;
+      --bg-concrete-deep: #121416;
+      --bg-steel: #262A2E;
+      --bg-plaster: #D8DCE0;
+      --bg-plaster-muted: #C5CBD1;
+
+      --text-light: #F0F2F5;
+      --text-muted: #9BA3AD;
+      --text-dark: #111315;
+
+      --grid-line: #383E44;
+      --grid-line-light: #8E97A0;
+
+      --accent-cyan: #00D1FF;
+      --accent-cyan-dim: rgba(0, 209, 255, 0.13);
+
+      --font-display: 'Barlow Condensed', 'Arial Narrow', 'Impact', sans-serif;
+      --font-mono: 'Space Mono', 'Courier New', monospace;
+      --gutter: 1.35rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-concrete-dark);
+      color: var(--text-light);
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 0.96;
+    }
+
+    .tag-spec {
+      display: inline-block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-deep);
+      color: var(--text-muted);
+    }
+
+    .tag-spec--active {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background-color: var(--accent-cyan-dim);
+    }
+
+    /* ==========================================================================
+       2. BARRA SUPERIOR DE TELEMETRÍA Y NAVEGACIÓN
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      border-bottom: 1px solid var(--grid-line);
+      background-color: rgba(18, 20, 22, 0.96);
+      backdrop-filter: blur(4px);
+    }
+
+    .topbar__meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem var(--gutter);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      border-right: 1px solid var(--grid-line);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .topbar__nav {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .topbar__link {
+      display: flex;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.7rem;
+      color: var(--text-light);
+      text-decoration: none;
+      text-transform: uppercase;
+      border-left: 1px solid var(--grid-line);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .topbar__link:hover {
+      background-color: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+    }
+
+    .sheet {
+      max-width: 1560px;
+      margin: 0 auto;
+      border-left: 1px solid var(--grid-line);
+      border-right: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-dark);
+    }
+
+    /* ==========================================================================
+       3. ENCABEZADO DEL PROYECTO
+       ========================================================================== */
+    .project-header {
+      padding: 1.25rem var(--gutter) 1.15rem;
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-dark);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: end;
+    }
+
+    .project-header__kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-header__title {
+      margin: 0;
+      font-size: clamp(1.85rem, 2.9vw, 2.75rem);
+      font-weight: 800;
+      color: var(--text-light);
+    }
+
+    .project-header__exploration {
+      margin: 0;
+      padding: 0.5rem 0 0.5rem 0.9rem;
+      border-left: 2px solid var(--accent-cyan);
+      font-size: 0.82rem;
+      color: var(--bg-plaster);
+    }
+
+    /* ==========================================================================
+       4. PIEZA CENTRAL DOMINANTE (62%) + COLUMNA TÉCNICA INTEGRADA (38%)
+       ========================================================================== */
+    .hero-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1.15fr);
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .hero-visual {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-deep);
+    }
+
+    .visual-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.5rem var(--gutter);
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-steel);
+      font-size: 0.72rem;
+    }
+
+    .maqueta-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #101214;
+      overflow: hidden;
+      margin: auto 0;
+    }
+
+    .maqueta-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06);
+    }
+
+    .maqueta-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        linear-gradient(to right, rgba(0, 209, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 209, 255, 0.06) 1px, transparent 1px);
+      background-size: 20% 25%;
+    }
+
+    .maqueta-crosshair {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0.6rem;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 0.64rem;
+      color: var(--accent-cyan);
+      background-color: rgba(16, 18, 20, 0.84);
+      border: 1px solid var(--accent-cyan);
+      padding: 0.14rem 0.4rem;
+      transition: opacity 0.45s ease;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.14rem 0.34rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      background-color: rgba(18, 20, 22, 0.88);
+      color: var(--text-light);
+      border: 1px solid rgba(240, 242, 245, 0.85);
+      opacity: 1;
+      transition: opacity 0.55s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hotspot::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent-cyan);
+      display: inline-block;
+      animation: pulse-square 2s infinite;
+    }
+
+    .maqueta-stage.is-idle .hotspot {
+      opacity: 0.25;
+    }
+
+    .maqueta-stage.is-idle .maqueta-crosshair {
+      opacity: 0.35;
+    }
+
+    .maqueta-stage:hover .hotspot,
+    .hotspot:hover,
+    .hotspot:focus-visible {
+      opacity: 1 !important;
+      transition: opacity 0.18s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .maqueta-stage:hover .maqueta-crosshair {
+      opacity: 1;
+    }
+
+    .hotspot:hover,
+    .hotspot[aria-selected="true"] {
+      background-color: var(--accent-cyan);
+      color: var(--text-dark);
+      border-color: var(--accent-cyan);
+      z-index: 15;
+    }
+
+    .hotspot:hover::before,
+    .hotspot[aria-selected="true"]::before {
+      background-color: var(--text-dark);
+    }
+
+    @keyframes pulse-square {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .hero-sidebar {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .tension-box {
+      padding: 0.9rem 1.15rem;
+      background-color: var(--bg-steel);
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .tension-box__label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .tension-box__quote {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-light);
+      line-height: 1.42;
+    }
+
+    .specs-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-deep);
+    }
+
+    .spec-cell {
+      padding: 0.55rem 0.75rem;
+      border-right: 1px solid var(--grid-line);
+    }
+
+    .spec-cell:last-child {
+      border-right: none;
+    }
+
+    .spec-cell__key {
+      display: block;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-cell__val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .zone-index {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .zone-index__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1.15rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-deep);
+    }
+
+    .zone-index__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .zone-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.25rem;
+      padding: 0.55rem 0.6rem;
+      border: none;
+      border-right: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-dark);
+      color: var(--text-light);
+      font-family: var(--font-mono);
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .zone-item:last-child {
+      border-right: none;
+    }
+
+    .zone-item:hover {
+      background-color: var(--bg-steel);
+    }
+
+    .zone-item[aria-selected="true"] {
+      background-color: var(--accent-cyan-dim);
+      box-shadow: inset 0 -2px 0 var(--accent-cyan) !important;
+    }
+
+    .zone-item__num {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent-cyan);
+    }
+
+    .zone-item__label {
+      font-size: 0.62rem;
+      line-height: 1.25;
+      color: var(--bg-plaster);
+      text-transform: uppercase;
+    }
+
+    .zone-item[aria-selected="true"] .zone-item__label {
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .findings-embedded {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .findings-embedded__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.7rem 1.15rem;
+      border-bottom: 1px solid var(--grid-line);
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .findings-embedded__id {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+    }
+
+    .findings-embedded__coords {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+    }
+
+    .findings-embedded__title {
+      width: 100%;
+      margin: 0.15rem 0 0 0;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+      line-height: 1.05;
+    }
+
+    .findings-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      flex-grow: 1;
+    }
+
+    .findings-col {
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .findings-col:first-child {
+      border-right: 1px solid var(--grid-line);
+    }
+
+    .findings-col__label {
+      display: block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .hotspot-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      color: var(--bg-plaster);
+    }
+
+    .hotspot-bullets li {
+      position: relative;
+      padding-left: 0.82rem;
+      line-height: 1.38;
+    }
+
+    .hotspot-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      line-height: 1.25;
+    }
+
+    .img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 1.5rem;
+      text-align: center;
+      background-color: #1F2226;
+      background-image:
+        linear-gradient(45deg, #25292E 25%, transparent 25%),
+        linear-gradient(-45deg, #25292E 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #25292E 75%),
+        linear-gradient(-45deg, transparent 75%, #25292E 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .img-fallback__file {
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--accent-cyan);
+      background-color: var(--bg-concrete-deep);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .img-fallback__hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background-color: var(--bg-concrete-deep);
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--grid-line);
+      max-width: 420px;
+    }
+
+    /* ==========================================================================
+       5. GALERÍA DESLIZABLE + COLUMNA MARCO DEL PRETOTIPO SIEMPRE FIJA
+       ========================================================================== */
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.95rem var(--gutter);
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-steel);
+    }
+
+    .section-bar__title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      color: var(--text-light);
+    }
+
+    .section-bar__code {
+      font-size: 0.7rem;
+      color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan);
+      padding: 0.24rem 0.55rem;
+      background-color: var(--bg-concrete-deep);
+    }
+
+    .btn-tech {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 0.32rem 0.65rem;
+      border: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-deep);
+      color: var(--text-light);
+      transition: all 0.15s ease;
+    }
+
+    .btn-tech:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .evidence-section {
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    /* minmax(0, ...) impide que fases con 11 o 14 slides empujen la columna derecha */
+    .evidence-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    }
+
+    .slider-container {
+      min-width: 0;
+      overflow: hidden;
+      border-right: 1px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-concrete-deep);
+    }
+
+    .phase-filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.68rem 0.45rem;
+      border: none;
+      border-right: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-dark);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .filter-btn:last-child {
+      border-right: none;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-light);
+      background-color: var(--bg-steel);
+    }
+
+    .filter-btn--active {
+      background-color: var(--accent-cyan-dim);
+      color: var(--accent-cyan);
+      box-shadow: inset 0 -2px 0 var(--accent-cyan) !important;
+    }
+
+    .slider-viewport {
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      touch-action: pan-y;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+
+    .slide {
+      min-width: 100%;
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.is-hidden {
+      display: none;
+    }
+
+    .slide__media {
+      position: relative;
+      height: 430px;
+      background-color: #101214;
+      border-bottom: 1px solid var(--grid-line);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide__img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .slide__badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      z-index: 4;
+      background-color: rgba(18, 20, 22, 0.92);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .slide__zoom-btn {
+      position: absolute;
+      bottom: 0.65rem;
+      right: 0.65rem;
+      z-index: 4;
+    }
+
+    .slide__caption {
+      padding: 0.95rem var(--gutter);
+      background-color: var(--bg-concrete-dark);
+      flex-grow: 1;
+    }
+
+    .slide__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .slide__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .slide__file {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .slide__desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--bg-plaster);
+    }
+
+    .slider-controls {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      border-top: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-deep);
+    }
+
+    .slider-btn {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.8rem 1.15rem;
+      border: none;
+      background-color: var(--bg-concrete-deep);
+      color: var(--text-light);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .slider-btn:first-child {
+      border-right: 1px solid var(--grid-line);
+    }
+
+    .slider-btn:last-child {
+      border-left: 1px solid var(--grid-line);
+    }
+
+    .slider-btn:hover {
+      background-color: var(--accent-cyan);
+      color: var(--text-dark);
+    }
+
+    .slider-progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      padding: 0 0.85rem;
+      min-width: 0;
+    }
+
+    .slider-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .progress-segments {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .progress-seg {
+      flex: 1;
+      height: 5px;
+      background-color: var(--grid-line);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .progress-seg--active {
+      background-color: var(--accent-cyan);
+    }
+
+    /* Panel Marco del Pretotipo (H2O + Savoia) */
+    .h2o-panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .h2o-panel__head {
+      padding: 1rem var(--gutter);
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .h2o-panel__head h3 {
+      margin: 0.35rem 0 0.35rem 0;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+    }
+
+    .h2o-panel__head p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .h2o-accordion-btn {
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem var(--gutter);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background-color: var(--bg-steel);
+      color: var(--accent-cyan);
+      border: none;
+      border-bottom: 1px solid var(--grid-line);
+      text-align: left;
+    }
+
+    .h2o-accordion-btn:hover {
+      background-color: var(--accent-cyan-dim);
+    }
+
+    .h2o-details {
+      padding: 1rem var(--gutter);
+      font-size: 0.76rem;
+    }
+
+    .h2o-details[hidden] {
+      display: none;
+    }
+
+    .h2o-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.85rem;
+    }
+
+    .h2o-table th,
+    .h2o-table td {
+      border: 1px solid var(--grid-line);
+      padding: 0.45rem;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.72rem;
+    }
+
+    .h2o-table th {
+      background-color: var(--bg-concrete-deep);
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      font-size: 0.66rem;
+    }
+
+    .h2o-note {
+      padding: 0.65rem;
+      border-left: 2px solid var(--accent-cyan);
+      background-color: var(--bg-concrete-deep);
+      color: var(--bg-plaster);
+      font-size: 0.74rem;
+    }
+
+    /* ==========================================================================
+       6. MÓDULO DE ANÁLISIS CRÍTICO (SINTETIZADO)
+       ========================================================================== */
+    .analysis-section {
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .analysis-col {
+      padding: 1.5rem var(--gutter);
+      border-right: 1px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-concrete-dark);
+    }
+
+    .analysis-col:last-child {
+      border-right: none;
+      background-color: var(--bg-steel);
+    }
+
+    .analysis-col__num {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent-cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .analysis-col__q {
+      margin: 0 0 0.9rem 0;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--grid-line);
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .analysis-col__body {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--bg-plaster);
+    }
+
+    .analysis-highlight {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .analysis-col__tag {
+      margin-top: auto;
+      padding-top: 1.1rem;
+    }
+
+    /* ==========================================================================
+       7. MÓDULO DE PRÓXIMAS PREGUNTAS (ITERACIÓN)
+       ========================================================================== */
+    .iteration-section {
+      background-color: var(--bg-plaster);
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .iteration-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1rem var(--gutter);
+      border-bottom: 1px solid var(--grid-line-light);
+      background-color: var(--bg-plaster-muted);
+    }
+
+    .iteration-header__title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .iteration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .question-card {
+      padding: 1.65rem var(--gutter);
+      border-right: 1px solid var(--grid-line-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color 0.15s ease;
+    }
+
+    .question-card:last-child {
+      border-right: none;
+    }
+
+    .question-card:hover {
+      background-color: #E4E7EA;
+    }
+
+    .question-card__code {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.18rem 0.45rem;
+      background-color: var(--text-dark);
+      color: var(--accent-cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .question-card__text {
+      margin: 0 0 1.2rem 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 1.85vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: var(--text-dark);
+    }
+
+    .question-card__axis {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--grid-line-light);
+      color: #3A4046;
+    }
+
+    /* ==========================================================================
+       8. LIGHTBOX TÉCNICO Y FOOTER
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: rgba(15, 17, 19, 0.96);
+      display: none;
+      flex-direction: column;
+      border: 1px solid var(--grid-line);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem var(--gutter);
+      border-bottom: 1px solid var(--grid-line);
+      background-color: var(--bg-concrete-dark);
+      font-size: 0.76rem;
+    }
+
+    .lightbox__body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow: hidden;
+    }
+
+    .lightbox__img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border: 1px solid var(--grid-line);
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem var(--gutter);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background-color: var(--bg-concrete-deep);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .project-header,
+      .hero-stage,
+      .evidence-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual,
+      .slider-container {
+        border-right: none;
+        border-bottom: 1px solid var(--grid-line);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .analysis-grid,
+      .iteration-grid {
+        grid-template-columns: 1fr;
+      }
+      .analysis-col,
+      .question-card {
+        border-right: none;
+        border-bottom: 1px solid var(--grid-line);
+      }
+      .question-card {
+        border-bottom-color: var(--grid-line-light);
+      }
+      .phase-filters {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .phase-filters .filter-btn {
+        border-bottom: 1px solid var(--grid-line);
+      }
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+      .topbar__meta {
+        border-right: none;
+        border-bottom: 1px solid var(--grid-line);
+      }
+      .topbar__nav {
+        overflow-x: auto;
+      }
+      .slide__media {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .findings-cols,
+      .specs-strip {
+        grid-template-columns: 1fr;
+      }
+      .findings-col:first-child,
+      .spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--grid-line);
+      }
+      .spec-cell:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__meta">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>INVESTIGACIÓN-CREACIÓN // 2 SESIONES DE 2 HRS</span>
+      <span>|</span>
+      <span>OBRA GRIS · MURO VIVO · DATA-MURALISM</span>
+    </div>
+    <nav class="topbar__nav" aria-label="Navegación de la lámina">
+      <a class="topbar__link" href="#encuadre">01. Maqueta</a>
+      <a class="topbar__link" href="#evidencias">02. Evidencias (34)</a>
+      <a class="topbar__link" href="#analisis">03. Análisis</a>
+      <a class="topbar__link" href="#iteracion">04. Iteración</a>
+    </nav>
+  </header>
+
+  <main class="sheet">
+
+    <section id="encuadre" class="project-header">
+      <div>
+        <div class="project-header__kicker">
+          <span class="tag-spec tag-spec--active">PRETOTIPO DE CAMPO</span>
+          <span class="tag-spec">H₂O + ALBERTO SAVOIA</span>
+          <span class="tag-spec">DISEÑO COMO RESISTENCIA</span>
+        </div>
+        <h1 class="project-header__title font-display">
+          Protocolo de Prototipado: Validación de Experiencia para Taller de Muralismo Comunitario
+        </h1>
+      </div>
+
+      <p class="project-header__exploration">
+        Hackear el muro institucional para devolverle el disenso al territorio: diseño espacial y multimedia como resistencia contra la pacificación estética.
+      </p>
+    </section>
+
+    <section class="hero-stage">
+
+      <div class="hero-visual">
+        <div class="visual-toolbar">
+          <span><strong>PIEZA CENTRAL:</strong> MAQUETA URBANA DE CARTÓN INTERVENIDA (FASE 04)</span>
+          <span class="tag-spec tag-spec--active">4 HOTSPOTS // HOVER PARA ACTIVAR</span>
+        </div>
+
+        <div class="maqueta-stage" id="maqueta-stage">
+          <img
+            id="maqueta-main-img"
+            class="maqueta-img"
+            src="res_05_maqueta.jpg"
+            alt="Maqueta urbana de cartón intervenida por participantes"
+            onerror="handleImgError(this)"
+            onload="markImgLoaded(this)"
+          />
+
+          <div class="img-fallback" aria-hidden="true">
+            <span class="img-fallback__file">[IMAGEN FALTANTE: res_05_maqueta.jpg]</span>
+            <span class="img-fallback__hint">Coloca res_05_maqueta.jpg en la misma carpeta que index.html</span>
+          </div>
+
+          <div class="maqueta-grid-overlay"></div>
+          <div class="maqueta-crosshair">res_05_maqueta.jpg // PUNTOS [01–04]</div>
+
+          <button type="button" class="hotspot" style="top: 35%; left: 25%;" data-hotspot="0" aria-selected="true" aria-label="Hotspot 01">01</button>
+          <button type="button" class="hotspot" style="top: 36%; left: 43%;" data-hotspot="1" aria-selected="false" aria-label="Hotspot 02">02</button>
+          <button type="button" class="hotspot" style="top: 38%; left: 63%;" data-hotspot="2" aria-selected="false" aria-label="Hotspot 03">03</button>
+          <button type="button" class="hotspot" style="top: 63%; left: 60%;" data-hotspot="3" aria-selected="false" aria-label="Hotspot 04">04</button>
+        </div>
+      </div>
+
+      <aside class="hero-sidebar">
+
+        <div class="tension-box">
+          <div class="tension-box__label">
+            <span>PREGUNTA Y TENSIÓN CENTRAL</span>
+            <span>[EJE_00]</span>
+          </div>
+          <p class="tension-box__quote">
+            <strong>“Observar el comportamiento real de personas sin formación artística previa frente a un sistema de mediación diseñado para habilitar la creación colectiva.”</strong>
+          </p>
+        </div>
+
+        <div class="specs-strip">
+          <div class="spec-cell">
+            <span class="spec-cell__key">Protocolo ejecutado</span>
+            <span class="spec-cell__val">2 sesiones de 2 hrs</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell__key">Mediación</span>
+            <span class="spec-cell__val">Sin traductor</span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-cell__key">Salida</span>
+            <span class="spec-cell__val">Muro Vivo + Data</span>
+          </div>
+        </div>
+
+        <div class="zone-index" id="hotspot-panel" aria-live="polite">
+          <div class="zone-index__head">
+            <span>ÍNDICE DE ZONAS INTERVENIDAS [01–04]</span>
+            <span class="findings-embedded__coords" id="hs-coords">X 25% / Y 35%</span>
+          </div>
+
+          <div class="zone-index__grid" role="tablist" aria-label="Zonas de hallazgo en la maqueta">
+            <button type="button" class="zone-item" data-hotspot-nav="0" aria-selected="true">
+              <span class="zone-item__num">01</span>
+              <span class="zone-item__label">Panel “Ideas”</span>
+            </button>
+
+            <button type="button" class="zone-item" data-hotspot-nav="1" aria-selected="false">
+              <span class="zone-item__num">02</span>
+              <span class="zone-item__label">Panel “Respeto”</span>
+            </button>
+
+            <button type="button" class="zone-item" data-hotspot-nav="2" aria-selected="false">
+              <span class="zone-item__num">03</span>
+              <span class="zone-item__label">Panel “Cultura”</span>
+            </button>
+
+            <button type="button" class="zone-item" data-hotspot-nav="3" aria-selected="false">
+              <span class="zone-item__num">04</span>
+              <span class="zone-item__label">Banqueta Trans</span>
+            </button>
+          </div>
+
+          <div class="findings-embedded">
+            <div class="findings-embedded__head">
+              <span class="findings-embedded__id" id="hs-id">HALLAZGO // [01] — PANEL "IDEAS"</span>
+              <h2 class="findings-embedded__title" id="hs-title">Yuxtaposición individual sin cohesión</h2>
+            </div>
+
+            <div class="findings-cols">
+              <div class="findings-col">
+                <span class="findings-col__label">Tensión grupal observada</span>
+                <ul class="hotspot-bullets" id="hs-tension"></ul>
+              </div>
+              <div class="findings-col">
+                <span class="findings-col__label">Capa Data-Muralism</span>
+                <ul class="hotspot-bullets" id="hs-datamuralism"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <section id="evidencias" class="evidence-section">
+      <div class="section-bar">
+        <h2 class="section-bar__title font-display">02. Evidencias de Campo (34 Registros)</h2>
+        <span class="section-bar__code">FASES 00–04 · TECLAS ← → · CLICK PARA AMPLIAR</span>
+      </div>
+
+      <div class="evidence-layout">
+
+        <div class="slider-container">
+          <div class="phase-filters" role="group" aria-label="Filtrar evidencias por fase">
+            <button type="button" class="filter-btn filter-btn--active" data-filter="f0">Fase 00: Preparación (04)</button>
+            <button type="button" class="filter-btn" data-filter="f1">Fase 01: Buzón (11)</button>
+            <button type="button" class="filter-btn" data-filter="f2">Fase 02: Proceso (14)</button>
+            <button type="button" class="filter-btn" data-filter="f4">Fase 04: Resultados (05)</button>
+          </div>
+
+          <div class="slider-viewport" id="slider-viewport">
+            <div class="slider-track" id="slider-track">
+
+              <!-- ==================== FASE 00: PREPARACIÓN (04) ==================== -->
+              <article class="slide" data-phase="f0">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 00 // PREPARACIÓN (01/04)</span>
+                  <img class="slide__img" src="prep_01_buzon.jpg" alt="Buzón Urbano armado con ranura y ficha" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: prep_01_buzon.jpg]</span>
+                    <span class="img-fallback__hint">Coloca prep_01_buzon.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 00 — Buzón Urbano y fichas de registro')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Buzón Urbano y fichas de registro</h3>
+                    <span class="slide__file">prep_01_buzon.jpg</span>
+                  </div>
+                  <p class="slide__desc">Artefacto de cartón con ranura y tarjetas para detonar respuestas anónimas sin presión estética.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f0">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 00 // PREPARACIÓN (02/04)</span>
+                  <img class="slide__img" src="prep_02_materiales.jpg" alt="Kit de materiales: plastilina, plumones, pinceles y pintura" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: prep_02_materiales.jpg]</span>
+                    <span class="img-fallback__hint">Coloca prep_02_materiales.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 00 — Kit de materiales multimodales')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Kit de materiales multimodales</h3>
+                    <span class="slide__file">prep_02_materiales.jpg</span>
+                  </div>
+                  <p class="slide__desc">Plastilina, plumones, pintura y lápices dispuestos para elegir entre modelar, escribir o dibujar.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f0">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 00 // PREPARACIÓN (03/04)</span>
+                  <img class="slide__img" src="prep_03_plantillas.jpg" alt="Plantillas geométricas verdes de trazado autogestivo" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: prep_03_plantillas.jpg]</span>
+                    <span class="img-fallback__hint">Coloca prep_03_plantillas.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 00 — Plantillas de trazado autogestivo')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Plantillas de trazado autogestivo</h3>
+                    <span class="slide__file">prep_03_plantillas.jpg</span>
+                  </div>
+                  <p class="slide__desc">Reglas y esténciles geométricos preparados para entregar únicamente si el grupo solicita apoyo técnico.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f0">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 00 // PREPARACIÓN (04/04)</span>
+                  <img class="slide__img" src="prep_04_maqueta_piloto.jpg" alt="Maqueta piloto a escala con huella azul, tag y zorro" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: prep_04_maqueta_piloto.jpg]</span>
+                    <span class="img-fallback__hint">Coloca prep_04_maqueta_piloto.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 00 — Maqueta piloto a escala')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Maqueta piloto a escala (muro y banqueta)</h3>
+                    <span class="slide__file">prep_04_maqueta_piloto.jpg</span>
+                  </div>
+                  <p class="slide__desc">Prueba previa en cartón con tres paños modulados, banqueta y arroyo vehicular.</p>
+                </div>
+              </article>
+
+              <!-- ==================== FASE 01: BUZÓN (11) ==================== -->
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // BUZÓN (01/11)</span>
+                  <img class="slide__img" src="buzon_01_escritura.jpg" alt="Buzón Urbano en el suelo del aula con participantes escribiendo" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: buzon_01_escritura.jpg]</span>
+                    <span class="img-fallback__hint">Coloca buzon_01_escritura.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Escritura junto al Buzón Urbano')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Escritura anónima en torno al Buzón</h3>
+                    <span class="slide__file">buzon_01_escritura.jpg</span>
+                  </div>
+                  <p class="slide__desc">Participantes redactando sus posturas en tarjetas alrededor del buzón; el anonimato bajó la barrera inicial.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // BUZÓN (02/11)</span>
+                  <img class="slide__img" src="buzon_02_pregunta.jpg" alt="Pizarrón con la pregunta detonadora del Buzón Urbano" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: buzon_02_pregunta.jpg]</span>
+                    <span class="img-fallback__hint">Coloca buzon_02_pregunta.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Pregunta detonadora')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Pregunta detonadora en pizarrón</h3>
+                    <span class="slide__file">buzon_02_pregunta.jpg</span>
+                  </div>
+                  <p class="slide__desc">Detonador escrito (“¿Qué historia, orgullo o problema de nuestra escuela merece ser contado en un muro?”) sin exigir dibujo.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // BUZÓN (03/11)</span>
+                  <img class="slide__img" src="buzon_03_postits.jpg" alt="Post-its y papeles recolectados del Buzón Urbano" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: buzon_03_postits.jpg]</span>
+                    <span class="img-fallback__hint">Coloca buzon_03_postits.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Recolección de post-its')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Recolección física de post-its</h3>
+                    <span class="slide__file">buzon_03_postits.jpg</span>
+                  </div>
+                  <p class="slide__desc">Demandas concretas (“falta biblioteca/área de estudio”, “terraza”) y reclamos políticos (“Visibilidad Trans”).</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // BUZÓN (04/11)</span>
+                  <img class="slide__img" src="buzon_04_vaciado.jpg" alt="Pizarrón con vaciado completo de respuestas del Buzón Urbano" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: buzon_04_vaciado.jpg]</span>
+                    <span class="img-fallback__hint">Coloca buzon_04_vaciado.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Vaciado de respuestas en pizarrón')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Vaciado abierto en pizarrón</h3>
+                    <span class="slide__file">buzon_04_vaciado.jpg</span>
+                  </div>
+                  <p class="slide__desc">Transcripción íntegra de las aportaciones del buzón para lectura colectiva antes de la votación.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (05/11)</span>
+                  <img class="slide__img" src="Votacion_1.jpg" alt="Categorización y votación del Buzón Urbano — Registro 1" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_1.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_1.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 1')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (1/7)</h3>
+                    <span class="slide__file">Votacion_1.jpg</span>
+                  </div>
+                  <p class="slide__desc">Registro de la agrupación temática en pizarrón y participación grupal en la selección de prioridades.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (06/11)</span>
+                  <img class="slide__img" src="Votacion_2.jpg" alt="Categorización y votación del Buzón Urbano — Registro 2" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_2.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_2.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 2')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (2/7)</h3>
+                    <span class="slide__file">Votacion_2.jpg</span>
+                  </div>
+                  <p class="slide__desc">Intercambio y organización de respuestas en ejes temáticos previo al cierre por votos.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (07/11)</span>
+                  <img class="slide__img" src="Votacion_3.jpg" alt="Categorización y votación del Buzón Urbano — Registro 3" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_3.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_3.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 3')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (3/7)</h3>
+                    <span class="slide__file">Votacion_3.jpg</span>
+                  </div>
+                  <p class="slide__desc">Secuencia de negociación y registro en tablero; primeros roces entre posturas.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (08/11)</span>
+                  <img class="slide__img" src="Votacion_4.jpg" alt="Categorización y votación del Buzón Urbano — Registro 4" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_4.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_4.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 4')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (4/7)</h3>
+                    <span class="slide__file">Votacion_4.jpg</span>
+                  </div>
+                  <p class="slide__desc">Lectura y agrupación colectiva frente al pizarrón sin intervención del mediador.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (09/11)</span>
+                  <img class="slide__img" src="Votacion_5.jpg" alt="Categorización y votación del Buzón Urbano — Registro 5" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_5.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_5.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 5')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (5/7)</h3>
+                    <span class="slide__file">Votacion_5.jpg</span>
+                  </div>
+                  <p class="slide__desc">Conteo de preferencias por categoría mediante marcas en el tablero.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (10/11)</span>
+                  <img class="slide__img" src="Votacion_6.jpg" alt="Categorización y votación del Buzón Urbano — Registro 6" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_6.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_6.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 6')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (6/7)</h3>
+                    <span class="slide__file">Votacion_6.jpg</span>
+                  </div>
+                  <p class="slide__desc">Definición rápida de ejes prioritarios (Entorno/Bienestar y Cultura/Educación).</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f1">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 01 // VOTACIÓN (11/11)</span>
+                  <img class="slide__img" src="Votacion_7.jpg" alt="Categorización y votación del Buzón Urbano — Registro 7" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Votacion_7.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Votacion_7.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 01 — Votación 7')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Dinámica de categorización y voto (7/7)</h3>
+                    <span class="slide__file">Votacion_7.jpg</span>
+                  </div>
+                  <p class="slide__desc">Cierre de la votación en dos vueltas; la selección cuantitativa evitó debatir tensiones.</p>
+                </div>
+              </article>
+
+              <!-- ==================== FASE 02: PROCESO (14) ==================== -->
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (01/14)</span>
+                  <img class="slide__img" src="Proceso_1.jpg" alt="Proceso de bocetaje e intervención — Registro 1" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_1.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_1.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 1')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (1/14)</h3>
+                    <span class="slide__file">Proceso_1.jpg</span>
+                  </div>
+                  <p class="slide__desc">Inicio del ejercicio plástico en el aula; dispersión en el piso y búsqueda de referentes.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (02/14)</span>
+                  <img class="slide__img" src="Proceso_2.jpg" alt="Proceso de bocetaje e intervención — Registro 2" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_2.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_2.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 2')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (2/14)</h3>
+                    <span class="slide__file">Proceso_2.jpg</span>
+                  </div>
+                  <p class="slide__desc">Trabajo en subgrupos sobre pliegos de papel con plumones y lápices de color.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (03/14)</span>
+                  <img class="slide__img" src="Proceso_3.jpg" alt="Proceso de bocetaje e intervención — Registro 3" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_3.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_3.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 3')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (3/14)</h3>
+                    <span class="slide__file">Proceso_3.jpg</span>
+                  </div>
+                  <p class="slide__desc">Consulta de referencias visuales en teléfonos celulares ante la inseguridad técnica.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (04/14)</span>
+                  <img class="slide__img" src="Proceso_4.jpg" alt="Proceso de bocetaje e intervención — Registro 4" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_4.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_4.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 4')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (4/14)</h3>
+                    <span class="slide__file">Proceso_4.jpg</span>
+                  </div>
+                  <p class="slide__desc">Desarrollo autónomo sin guía artística; fragmentación espacial entre integrantes.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (05/14)</span>
+                  <img class="slide__img" src="Proceso_5.jpg" alt="Proceso de bocetaje e intervención — Registro 5" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_5.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_5.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 5')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (5/14)</h3>
+                    <span class="slide__file">Proceso_5.jpg</span>
+                  </div>
+                  <p class="slide__desc">Rotulado y trazo directo en el suelo; aparición de consignas políticas propias.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (06/14)</span>
+                  <img class="slide__img" src="Proceso_6.jpg" alt="Proceso de bocetaje e intervención — Registro 6" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_6.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_6.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 6')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (6/14)</h3>
+                    <span class="slide__file">Proceso_6.jpg</span>
+                  </div>
+                  <p class="slide__desc">Desconexión y aislamiento de subgrupos durante la ejecución de los bocetos.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (07/14)</span>
+                  <img class="slide__img" src="Proceso_7.jpg" alt="Proceso de bocetaje e intervención — Registro 7" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_7.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_7.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 7')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (7/14)</h3>
+                    <span class="slide__file">Proceso_7.jpg</span>
+                  </div>
+                  <p class="slide__desc">Uso simultáneo de dispositivos móviles para copiar o validar íconos gráficos.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (08/14)</span>
+                  <img class="slide__img" src="Proceso_8.jpg" alt="Proceso de bocetaje e intervención — Registro 8" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_8.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_8.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 8')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (8/14)</h3>
+                    <span class="slide__file">Proceso_8.jpg</span>
+                  </div>
+                  <p class="slide__desc">Avance paralelo de los pliegos sin coordinación compositiva entre autores.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (09/14)</span>
+                  <img class="slide__img" src="Proceso_9.jpg" alt="Proceso de bocetaje e intervención — Registro 9" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_9.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_9.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 9')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (9/14)</h3>
+                    <span class="slide__file">Proceso_9.jpg</span>
+                  </div>
+                  <p class="slide__desc">Registro del ambiente en el aula y apropiación diferenciada de materiales.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (10/14)</span>
+                  <img class="slide__img" src="Proceso_10.jpg" alt="Proceso de bocetaje e intervención — Registro 10" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_10.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_10.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 10')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (10/14)</h3>
+                    <span class="slide__file">Proceso_10.jpg</span>
+                  </div>
+                  <p class="slide__desc">Tensión entre ejecución rápida y ausencia de diálogo colectivo profundo.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (11/14)</span>
+                  <img class="slide__img" src="Proceso_11.jpg" alt="Proceso de bocetaje e intervención — Registro 11" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_11.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_11.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 11')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (11/14)</h3>
+                    <span class="slide__file">Proceso_11.jpg</span>
+                  </div>
+                  <p class="slide__desc">Selección de elementos desde las láminas para trasladar al soporte tridimensional.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (12/14)</span>
+                  <img class="slide__img" src="Proceso_12.jpg" alt="Proceso de bocetaje e intervención — Registro 12" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_12.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_12.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 12')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (12/14)</h3>
+                    <span class="slide__file">Proceso_12.jpg</span>
+                  </div>
+                  <p class="slide__desc">Intervención directa sobre la maqueta de cartón por turnos individuales.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (13/14)</span>
+                  <img class="slide__img" src="Proceso_13.jpg" alt="Proceso de bocetaje e intervención — Registro 13" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_13.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_13.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 13')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (13/14)</h3>
+                    <span class="slide__file">Proceso_13.jpg</span>
+                  </div>
+                  <p class="slide__desc">Traslado de trazos sobre los módulos de cartón apoyándose en el teléfono móvil.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f2">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 02 // PROCESO (14/14)</span>
+                  <img class="slide__img" src="Proceso_14.jpg" alt="Proceso de bocetaje e intervención — Registro 14" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: Proceso_14.jpg]</span>
+                    <span class="img-fallback__hint">Coloca Proceso_14.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 02 — Proceso 14')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Proceso de creación gráfica y espacial (14/14)</h3>
+                    <span class="slide__file">Proceso_14.jpg</span>
+                  </div>
+                  <p class="slide__desc">Cierre de la intervención sobre el soporte físico previo al registro final.</p>
+                </div>
+              </article>
+
+              <!-- ==================== FASE 04: RESULTADOS (05) ==================== -->
+              <article class="slide" data-phase="f4">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 04 // RESULTADOS (01/05)</span>
+                  <img class="slide__img" src="res_01_lam.jpg" alt="Resultado gráfico 1: Ideas para forjar un mejor mañana" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: res_01_lam.jpg]</span>
+                    <span class="img-fallback__hint">Coloca res_01_lam.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 04 — Lámina 1: Ideas para forjar un mejor mañana')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Lámina 1 — “Ideas para forjar un mejor mañana”</h3>
+                    <span class="slide__file">res_01_lam.jpg</span>
+                  </div>
+                  <p class="slide__desc">Arquetipo del pintor con paleta rodeado de íconos caricaturescos tomados de referencias digitales en celular.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f4">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 04 // RESULTADOS (02/05)</span>
+                  <img class="slide__img" src="res_02_lam.jpg" alt="Resultado gráfico 2: Protejan a las muñecas" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: res_02_lam.jpg]</span>
+                    <span class="img-fallback__hint">Coloca res_02_lam.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 04 — Lámina 2: Protejan a las muñecas')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Lámina 2 — “Protejan a las muñecas”</h3>
+                    <span class="slide__file">res_02_lam.jpg</span>
+                  </div>
+                  <p class="slide__desc">Postura frontal de resistencia trans con letra gótica y macuahuitl, sin censura ni filtro estético.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f4">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 04 // RESULTADOS (03/05)</span>
+                  <img class="slide__img" src="res_03_lam.jpg" alt="Resultado gráfico 3: Somos Cultura, Vive, Comunidad" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: res_03_lam.jpg]</span>
+                    <span class="img-fallback__hint">Coloca res_03_lam.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 04 — Lámina 3: Somos Cultura / Comunidad')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Lámina 3 — “Somos Cultura / Comunidad”</h3>
+                    <span class="slide__file">res_03_lam.jpg</span>
+                  </div>
+                  <p class="slide__desc">Trazos sueltos en los bordes y centro vacío: evidencia física de la falta de acuerdo compositivo grupal.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f4">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 04 // RESULTADOS (04/05)</span>
+                  <img class="slide__img" src="res_04_lam.jpg" alt="Resultado gráfico 4: Comunidad Justa y Cultural" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: res_04_lam.jpg]</span>
+                    <span class="img-fallback__hint">Coloca res_04_lam.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 04 — Lámina 4: Comunidad Justa y Cultural')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Lámina 4 — “Comunidad Justa y Cultural”</h3>
+                    <span class="slide__file">res_04_lam.jpg</span>
+                  </div>
+                  <p class="slide__desc">Pancarta central rodeada de elementos dispersos (megáfono, libro, gato) trasladados luego a la maqueta.</p>
+                </div>
+              </article>
+
+              <article class="slide" data-phase="f4">
+                <div class="slide__media">
+                  <span class="slide__badge">FASE 04 // RESULTADOS (05/05)</span>
+                  <img class="slide__img" src="res_05_maqueta.jpg" alt="Maqueta urbana de cartón final intervenida" onerror="handleImgError(this)" onload="markImgLoaded(this)" />
+                  <div class="img-fallback">
+                    <span class="img-fallback__file">[IMAGEN FALTANTE: res_05_maqueta.jpg]</span>
+                    <span class="img-fallback__hint">Coloca res_05_maqueta.jpg junto a index.html</span>
+                  </div>
+                  <button type="button" class="btn-tech slide__zoom-btn" onclick="openLightbox(this.parentElement.querySelector('img').getAttribute('src'), 'Fase 04 — Maqueta urbana intervenida (Final)')">[AMPLIAR]</button>
+                </div>
+                <div class="slide__caption">
+                  <div class="slide__header">
+                    <h3 class="slide__title">Maqueta urbana intervenida (Resultado)</h3>
+                    <span class="slide__file">res_05_maqueta.jpg</span>
+                  </div>
+                  <p class="slide__desc">Resultado espacial final: yuxtaposición de tres paños independientes y desborde político sobre la banqueta.</p>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="prev-slide" aria-label="Evidencia anterior">← Anterior</button>
+            <div class="slider-progress">
+              <span class="slider-counter" id="slider-counter">01 / 04</span>
+              <div class="progress-segments" id="progress-segments" aria-label="Progreso de evidencias"></div>
+            </div>
+            <button type="button" class="slider-btn" id="next-slide" aria-label="Siguiente evidencia">Siguiente →</button>
+          </div>
+        </div>
+
+        <aside class="h2o-panel">
+          <div class="h2o-panel__head">
+            <span class="tag-spec">MARCO DEL PRETOTIPO</span>
+            <h3>Metodología H₂O + Savoia</h3>
+            <p>Cruce entre el muralismo comunitario del Grupo H₂O (Kamffer, 1995) y el pretotipado de experiencia sin artista-traductor.</p>
+          </div>
+
+          <button
+            type="button"
+            class="h2o-accordion-btn"
+            id="h2o-toggle"
+            aria-expanded="true"
+            aria-controls="h2o-content"
+          >
+            <span>[+] Fases, Tiempos (2 Sesiones × 2 hrs) y Mediador</span>
+            <span id="h2o-indicator">OCULTAR ▲</span>
+          </button>
+
+          <div class="h2o-details" id="h2o-content">
+            <table class="h2o-table">
+              <thead>
+                <tr>
+                  <th>Fase / Técnica</th>
+                  <th>Sesión</th>
+                  <th>Rol del Mediador</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>00. Preparación</strong><br /><span style="color:var(--text-muted)">Alistamiento</span></td>
+                  <td>Previo</td>
+                  <td>Arma buzón, kit multimodal, plantillas y maqueta piloto.</td>
+                </tr>
+                <tr>
+                  <td><strong>01. Buzón y Voto</strong><br /><span style="color:var(--text-muted)">Puerta Falsa / Prov.</span></td>
+                  <td>S1 · 2 hrs</td>
+                  <td>Recoge escritura anónima y modera voto en 2 vueltas sin inducir temas.</td>
+                </tr>
+                <tr>
+                  <td><strong>02. Proceso</strong><br /><span style="color:var(--text-muted)">Autómata</span></td>
+                  <td>S2 · 2 hrs</td>
+                  <td><strong>No dibuja ni interpreta</strong>; solo provee materiales y maqueta.</td>
+                </tr>
+                <tr>
+                  <td><strong>04. Resultados</strong><br /><span style="color:var(--text-muted)">Pinocho</span></td>
+                  <td>S2 · 2 hrs</td>
+                  <td>Evalúa láminas y apropiación espacial en escala real sin pauta estética.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="h2o-note">
+              <strong>Regla clave:</strong> Se excluye al artista como traductor gráfico para validar el codiseño autónomo en 2 sesiones de 2 hrs.
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <section id="analisis" class="analysis-section">
+      <div class="section-bar">
+        <h2 class="section-bar__title font-display">03. Análisis Crítico — 3 Respuestas</h2>
+        <span class="section-bar__code">VALIDACIÓN // GIRO ESTRATÉGICO</span>
+      </div>
+
+      <div class="analysis-grid">
+
+        <article class="analysis-col">
+          <span class="analysis-col__num">01</span>
+          <h3 class="analysis-col__q">¿Qué queríamos probar?</h3>
+          <p class="analysis-col__body">
+            El <span class="analysis-highlight">pretotipo del taller</span> (metodología H₂O) para habilitar la creación colectiva sin formación artística previa.
+          </p>
+          <div class="analysis-col__tag">
+            <span class="tag-spec">HIPÓTESIS // CODISEÑO</span>
+          </div>
+        </article>
+
+        <article class="analysis-col">
+          <span class="analysis-col__num">02</span>
+          <h3 class="analysis-col__q">¿Qué observamos?</h3>
+          <p class="analysis-col__body">
+            <span class="analysis-highlight">Tensiones internas</span> que impidieron el trabajo cohesionado, ausencia de diálogo profundo y <span class="analysis-highlight">dependencia del celular</span> para buscar referencias visuales.
+          </p>
+          <div class="analysis-col__tag">
+            <span class="tag-spec">FRICCIÓN // EVIDENCIA</span>
+          </div>
+        </article>
+
+        <article class="analysis-col">
+          <span class="analysis-col__num">03</span>
+          <h3 class="analysis-col__q">¿Qué decisión tomamos?</h3>
+          <p class="analysis-col__body">
+            <span class="analysis-highlight">Diseño como resistencia</span> sin “traductor privilegiado”. Proponer un <span class="analysis-highlight">muro vivo multimedia</span> donde los habitantes decidan las formas frente a la homogeneización estatal, sumando <span class="analysis-highlight">Data-Muralism</span> para contrastar datos comunitarios contra la estadística oficial.
+          </p>
+          <div class="analysis-col__tag">
+            <span class="tag-spec tag-spec--active">MURO VIVO + DATA-MURALISM</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="iteracion" class="iteration-section">
+      <div class="iteration-header">
+        <h2 class="iteration-header__title font-display">04. Próximas Preguntas — Iteración</h2>
+        <span class="tag-spec" style="background:#111315; color:#00D1FF; border-color:#111315;">FASE_02 // RUTA CRÍTICA</span>
+      </div>
+
+      <div class="iteration-grid">
+
+        <article class="question-card">
+          <div>
+            <span class="question-card__code">ITERACIÓN // Q.01</span>
+            <h3 class="question-card__text">
+              ¿Cómo se puede recolectar más información de la comunidad sobre su entorno que no sea una encuesta o preguntas?
+            </h3>
+          </div>
+          <div class="question-card__axis">EJE: CAPTURA PARA DATA-MURALISM</div>
+        </article>
+
+        <article class="question-card">
+          <div>
+            <span class="question-card__code">ITERACIÓN // Q.02</span>
+            <h3 class="question-card__text">
+              ¿Qué herramientas se tienen que generar o proponer para que la representación gráfica de los habitantes se nutra?
+            </h3>
+          </div>
+          <div class="question-card__axis">EJE: DISPOSITIVOS DE MURO VIVO</div>
+        </article>
+
+        <article class="question-card">
+          <div>
+            <span class="question-card__code">ITERACIÓN // Q.03</span>
+            <h3 class="question-card__text">
+              ¿Cómo genero más diálogo sin detonar tensiones?
+            </h3>
+          </div>
+          <div class="question-card__axis">EJE: MEDIACIÓN RELACIONAL</div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>INVESTIGACIÓN-CREACIÓN // LÁMINA ÚNICA HTML5</span>
+    <span>ATAJOS: [1–4] HOTSPOTS · [← / →] GALERÍA · [ESC] CERRAR ZOOM</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de evidencia">
+    <div class="lightbox__bar">
+      <span id="lightbox-title" style="color:var(--accent-cyan); font-weight:700;">EVIDENCIA</span>
+      <button type="button" class="btn-tech" onclick="closeLightbox()">[CERRAR · ESC]</button>
+    </div>
+    <div class="lightbox__body" onclick="closeLightbox()">
+      <img id="lightbox-img" class="lightbox__img" src="" alt="Evidencia ampliada" onclick="event.stopPropagation()" />
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. AUTODETECCIÓN DE EXTENSIONES Y RESPALDO ONERROR
+       ========================================================================== */
+    const EXT_FALLBACKS = ['.jpeg', '.JPG', '.png', '.JPEG', '.PNG'];
+
+    function markImgLoaded(imgEl) {
+      imgEl.style.display = 'block';
+      const fallback = imgEl.nextElementSibling;
+      if (fallback && fallback.classList.contains('img-fallback')) {
+        fallback.style.display = 'none';
+      }
+      const zoomBtn = imgEl.parentElement.querySelector('.slide__zoom-btn');
+      if (zoomBtn) zoomBtn.style.display = 'inline-block';
+    }
+
+    function handleImgError(imgEl) {
+      const currentSrc = imgEl.getAttribute('src') || '';
+      const base = imgEl.dataset.base || currentSrc.replace(/\.[^.]+$/, '');
+      imgEl.dataset.base = base;
+      const step = parseInt(imgEl.dataset.errStep || '0', 10);
+
+      if (step < EXT_FALLBACKS.length) {
+        imgEl.dataset.errStep = String(step + 1);
+        imgEl.setAttribute('src', base + EXT_FALLBACKS[step]);
+        return;
+      }
+
+      imgEl.style.display = 'none';
+      const fallback = imgEl.nextElementSibling;
+      if (fallback && fallback.classList.contains('img-fallback')) {
+        fallback.style.display = 'flex';
+      }
+      const zoomBtn = imgEl.parentElement.querySelector('.slide__zoom-btn');
+      if (zoomBtn) zoomBtn.style.display = 'none';
+    }
+
+    /* ==========================================================================
+       2. HOTSPOTS EN MAQUETA + HALLAZGOS INTEGRADOS A 2 COLUMNAS
+       ========================================================================== */
+    const HOTSPOTS_DATA = [
+      {
+        id: 'HALLAZGO // [01] — PANEL "IDEAS"',
+        coords: "X 25% / Y 35%",
+        title: "Yuxtaposición individual sin cohesión",
+        bullets: [
+          'Cada participante intervino un tramo aislado sin cruzar trazos con el panel vecino.',
+          'Réplica literal de íconos individuales previos ("Ideas", libro, personaje).'
+        ],
+        datamuralism: [
+          'Contraste directo: déficit de biblioteca/estudio (buzón) vs. cobertura oficial.',
+          'Proyección de indicadores educativos locales sobre el módulo.'
+        ]
+      },
+      {
+        id: 'HALLAZGO // [02] — PANEL "RESPETO / COMUNIDAD"',
+        coords: "X 43% / Y 36%",
+        title: "Consigna escrita sin diálogo profundo",
+        bullets: [
+          'Uso de palabras ("Respeto", "Comunidad Justa") y caricatura de internet para llenar rápido el centro.',
+          'La votación previa evitó debatir las tensiones internas del grupo.'
+        ],
+        datamuralism: [
+          'Cruce entre prioridad del buzón (Entorno/Bienestar: 6 votos) y datos oficiales de convivencia.',
+          'Visualización en tiempo real de disensos comunitarios.'
+        ]
+      },
+      {
+        id: 'HALLAZGO // [03] — PANEL "VISIÓN / CULTURA"',
+        coords: "X 63% / Y 38%",
+        title: "Dependencia del celular frente a repertorio propio",
+        bullets: [
+          'Símbolos rápidos ("Visión", lector, nopal) apoyados en búsquedas móviles.',
+          'El plumón limitó la exploración frente a una composición colectiva.'
+        ],
+        datamuralism: [
+          'En Muro Vivo: proyectar archivos culturales propios del territorio sin depender del celular.',
+          'Remezcla multimedia directa de la comunidad sobre el muro.'
+        ]
+      },
+      {
+        id: 'HALLAZGO // [04] — BANQUETA "BANDA TRANS"',
+        coords: "X 60% / Y 63%",
+        title: "Desborde espacial y voz disidente",
+        bullets: [
+          '"Respeto a La Banda TRANS" y "Kariño y Protexión" ocuparon el plano horizontal fuera del muro.',
+          'Apropiación territorial sin censura ni pacificación estética.'
+        ],
+        datamuralism: [
+          'Contraste transmedia: visibilidad trans exigida en buzón/banqueta vs. omisión en censos oficiales.',
+          'Registro vivo de demandas disidentes en el espacio público.'
+        ]
+      }
+    ];
+
+    const maquetaStage = document.getElementById('maqueta-stage');
+    const hotspotButtons = document.querySelectorAll('.hotspot');
+    const zoneButtons = document.querySelectorAll('.zone-item');
+    const hsIdEl = document.getElementById('hs-id');
+    const hsCoordsEl = document.getElementById('hs-coords');
+    const hsTitleEl = document.getElementById('hs-title');
+    const hsTensionEl = document.getElementById('hs-tension');
+    const hsDataEl = document.getElementById('hs-datamuralism');
+
+    function selectHotspot(index) {
+      const data = HOTSPOTS_DATA[index];
+      if (!data) return;
+
+      hotspotButtons.forEach((btn, i) => {
+        btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+
+      zoneButtons.forEach((btn, i) => {
+        btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+
+      hsIdEl.textContent = data.id;
+      hsCoordsEl.textContent = data.coords;
+      hsTitleEl.textContent = data.title;
+      hsTensionEl.innerHTML = data.bullets.map((item) => `<li>${item}</li>`).join('');
+      hsDataEl.innerHTML = data.datamuralism.map((item) => `<li>${item}</li>`).join('');
+    }
+
+    hotspotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectHotspot(parseInt(btn.getAttribute('data-hotspot'), 10));
+      });
+    });
+
+    zoneButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        wakeHotspots();
+        selectHotspot(parseInt(btn.getAttribute('data-hotspot-nav'), 10));
+        startIdleCountdown();
+      });
+    });
+
+    selectHotspot(0);
+
+    let idleTimer = null;
+    function startIdleCountdown() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        maquetaStage.classList.add('is-idle');
+      }, 3000);
+    }
+    function wakeHotspots() {
+      clearTimeout(idleTimer);
+      maquetaStage.classList.remove('is-idle');
+    }
+
+    startIdleCountdown();
+    maquetaStage.addEventListener('mouseenter', wakeHotspots);
+    maquetaStage.addEventListener('mouseleave', startIdleCountdown);
+    maquetaStage.addEventListener('touchstart', () => {
+      wakeHotspots();
+      startIdleCountdown();
+    }, { passive: true });
+
+    /* ==========================================================================
+       3. SLIDER DE EVIDENCIAS POR FASE (INICIA EN FASE 00)
+       ========================================================================== */
+    const sliderTrack = document.getElementById('slider-track');
+    const sliderViewport = document.getElementById('slider-viewport');
+    const allSlides = Array.from(document.querySelectorAll('.slide'));
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    const counterEl = document.getElementById('slider-counter');
+    const segmentsWrap = document.getElementById('progress-segments');
+
+    let visibleSlides = [];
+    let currentIndex = 0;
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function buildProgressSegments() {
+      segmentsWrap.innerHTML = '';
+      visibleSlides.forEach((_, idx) => {
+        const seg = document.createElement('button');
+        seg.type = 'button';
+        seg.className = 'progress-seg' + (idx === currentIndex ? ' progress-seg--active' : '');
+        seg.setAttribute('aria-label', `Ir a evidencia ${idx + 1}`);
+        seg.addEventListener('click', () => goToSlide(idx));
+        segmentsWrap.appendChild(seg);
+      });
+    }
+
+    function goToSlide(index) {
+      const total = visibleSlides.length;
+      if (total === 0) return;
+
+      currentIndex = (index + total) % total;
+      sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+      counterEl.textContent = `${pad2(currentIndex + 1)} / ${pad2(total)}`;
+
+      const segs = segmentsWrap.querySelectorAll('.progress-seg');
+      segs.forEach((seg, i) => {
+        seg.classList.toggle('progress-seg--active', i === currentIndex);
+      });
+    }
+
+    function applyPhaseFilter(phase) {
+      filterButtons.forEach((btn) => {
+        btn.classList.toggle('filter-btn--active', btn.getAttribute('data-filter') === phase);
+      });
+
+      allSlides.forEach((slide) => {
+        const match = slide.getAttribute('data-phase') === phase;
+        slide.classList.toggle('is-hidden', !match);
+      });
+
+      visibleSlides = allSlides.filter((s) => !s.classList.contains('is-hidden'));
+      currentIndex = 0;
+      buildProgressSegments();
+      goToSlide(0);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyPhaseFilter(btn.getAttribute('data-filter'));
+      });
+    });
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    let touchStartX = 0;
+    sliderViewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    sliderViewport.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) {
+        goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+    }, { passive: true });
+
+    applyPhaseFilter('f0');
+
+    /* ==========================================================================
+       4. ACORDEÓN H2O
+       ========================================================================== */
+    const h2oToggle = document.getElementById('h2o-toggle');
+    const h2oContent = document.getElementById('h2o-content');
+    const h2oIndicator = document.getElementById('h2o-indicator');
+
+    h2oToggle.addEventListener('click', () => {
+      const isExpanded = h2oToggle.getAttribute('aria-expanded') === 'true';
+      h2oToggle.setAttribute('aria-expanded', String(!isExpanded));
+      h2oContent.hidden = isExpanded;
+      h2oIndicator.textContent = isExpanded ? 'DESPLEGAR ▼' : 'OCULTAR ▲';
+    });
+
+    /* ==========================================================================
+       5. LIGHTBOX Y ATAJOS
+       ========================================================================== */
+    const lightboxEl = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxTitle.textContent = title;
+      lightboxEl.classList.add('is-open');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('is-open');
+      lightboxImg.src = '';
+    }
+
+    document.querySelectorAll('.slide__img').forEach((img) => {
+      img.addEventListener('click', () => {
+        const titleEl = img.closest('.slide').querySelector('.slide__title');
+        openLightbox(img.getAttribute('src'), titleEl ? titleEl.textContent : 'Evidencia');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxEl.classList.contains('is-open')) {
+        closeLightbox();
+        return;
+      }
+      if (lightboxEl.classList.contains('is-open')) return;
+
+      if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        wakeHotspots();
+        selectHotspot(parseInt(e.key, 10) - 1);
+        startIdleCountdown();
+      }
+    });
+  </script>
+</body>
+</html>
+```
